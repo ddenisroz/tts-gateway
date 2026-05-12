@@ -222,9 +222,14 @@ def _looks_publicly_reachable(url: str) -> bool:
     host = (parsed.hostname or "").strip().lower()
     if not host or host in {"localhost", "127.0.0.1", "::1", "host.docker.internal"}:
         return False
+    if "_" in host:
+        return False
+    if host.endswith((".local", ".localdomain", ".internal", ".docker", ".lan", ".home", ".test")):
+        return False
     try:
         ip = ipaddress.ip_address(host)
     except ValueError:
-        # hostname (DNS) - assume externally reachable
-        return True
+        # Bare hostnames like docker-compose service names should be treated as
+        # internal-only in auto mode and proxied via the gateway.
+        return "." in host
     return not (ip.is_loopback or ip.is_private or ip.is_link_local)
