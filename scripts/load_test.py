@@ -15,7 +15,7 @@ async def _one_request(client: httpx.AsyncClient, url: str, idx: int) -> float:
         "author": f"user_{idx}",
         "user_id": idx,
         "provider": "f5",
-        "voice_map": {"f5": "female_1", "qwen": "default"},
+        "voice_map": {"f5": "female_1"},
         "tts_settings": {"advanced_provider": "f5", "voice": "female_1"},
         "word_filter": [],
         "blocked_users": [],

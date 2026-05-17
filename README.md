@@ -10,10 +10,7 @@
 
 ## Роль в системе
 
-`tts-gateway` — единственная официальная облачная точка синтеза для обоих провайдеров:
-
-- `f5`
-- `qwen`
+`tts-gateway` — единственная официальная облачная точка синтеза для F5.
 
 Рабочий путь:
 
@@ -24,7 +21,7 @@
 - принимает запросы от `bot_service`
 - ставит задания в очередь
 - следит за fair usage и concurrency
-- обращается к runtime F5/Qwen
+- обращается к F5 runtime
 - возвращает безопасный для воспроизведения `audio_url`
 
 ## Основные endpoints
@@ -41,8 +38,6 @@
 - `TTS_GATEWAY_REDIS_URL`
 - `TTS_GATEWAY_F5_URL`
 - `TTS_GATEWAY_F5_API_KEY`
-- `TTS_GATEWAY_QWEN_URL`
-- `TTS_GATEWAY_QWEN_API_KEY`
 
 ## Быстрый запуск
 

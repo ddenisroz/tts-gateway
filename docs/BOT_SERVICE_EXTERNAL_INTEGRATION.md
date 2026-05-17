@@ -6,7 +6,7 @@
 
 ## Что это за сервис
 
-`tts-gateway` — это общий cloud-оркестратор для `f5` и `qwen`.
+`tts-gateway` — это общий cloud-оркестратор для `f5`.
 
 Официальный cloud-путь только один:
 
@@ -88,6 +88,5 @@ Self-host трафик не должен идти сюда как основно
 ## Минимальный cutover smoke
 
 1. synth с `provider=f5` работает
-2. synth с `provider=qwen` работает
-3. async synth + polling работает
-4. полученный `audio_url` реально воспроизводим
+2. async synth + polling работает
+3. полученный `audio_url` реально воспроизводим

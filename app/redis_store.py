@@ -182,7 +182,7 @@ class RedisJobStore:
         except Exception:
             return None
         provider = str(payload.get("provider") or "").strip().lower()
-        if provider in {"f5", "qwen"}:
+        if provider == "f5":
             return provider
         return None
 
@@ -220,10 +220,10 @@ class RedisJobStore:
                 audio_url=None,
                 selected_voice=None,
                 voice=None,
-                tts_type="ai_qwen" if provider == "qwen" else "ai_f5",
+                tts_type="ai_f5",
                 duration=None,
                 error=error,
-                provider="qwen" if provider == "qwen" else "f5",
+                provider="f5",
             ),
         )
 
@@ -233,8 +233,8 @@ class RedisJobStore:
 
     async def queue_depths(self) -> dict[str, int]:
         redis = self._client()
-        providers = ("f5", "qwen")
-        values = await redis.pipeline().zcard(self._provider_queue_key("f5")).zcard(self._provider_queue_key("qwen")).execute()
+        providers = ("f5",)
+        values = await redis.pipeline().zcard(self._provider_queue_key("f5")).execute()
         return {provider: int(raw or 0) for provider, raw in zip(providers, values, strict=True)}
 
     async def job_state_counts(self) -> dict[str, int]:

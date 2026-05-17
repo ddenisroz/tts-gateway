@@ -5,7 +5,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-Provider = Literal["f5", "qwen"]
+Provider = Literal["f5"]
 
 
 class SynthesizeChannelRequest(BaseModel):
@@ -25,11 +25,6 @@ class SynthesizeChannelRequest(BaseModel):
     async_mode: bool = False
 
     def resolve_provider(self) -> Provider:
-        if self.provider in {"f5", "qwen"}:
-            return self.provider
-        candidate = str(self.tts_settings.get("advanced_provider", "f5")).strip().lower()
-        if candidate == "qwen":
-            return "qwen"
         return "f5"
 
     def resolve_voice(self, provider: Provider) -> str:
@@ -37,12 +32,8 @@ class SynthesizeChannelRequest(BaseModel):
             return self.voice.strip()
         if self.voice_map and provider in self.voice_map and self.voice_map[provider].strip():
             return self.voice_map[provider].strip()
-        if provider == "qwen":
-            fallback = str(self.tts_settings.get("qwen_voice", "")).strip()
-            if fallback:
-                return fallback
         fallback = str(self.tts_settings.get("voice", "")).strip()
-        return fallback or ("default" if provider == "qwen" else "default_voice")
+        return fallback or "default_voice"
 
     def resolve_tenant(self) -> str:
         if self.tenant_id and self.tenant_id.strip():

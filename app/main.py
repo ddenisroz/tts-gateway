@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
-from .adapters import F5Adapter, QwenAdapter
+from .adapters import F5Adapter
 from .auth import verify_api_key
 from .config import Settings, get_settings
 from .metrics import GatewayMetrics
@@ -62,13 +62,8 @@ def _result_to_payload(result: NormalizedSynthesizeResponse) -> dict[str, object
 
 
 def _pending_payload(*, provider: str, job_id: str, state: str = "queued") -> dict[str, object | None]:
-    resolved_provider = provider if provider in {"f5", "qwen"} else "unknown"
-    if resolved_provider == "qwen":
-        tts_type = "ai_qwen"
-    elif resolved_provider == "f5":
-        tts_type = "ai_f5"
-    else:
-        tts_type = "ai_unknown"
+    resolved_provider = "f5" if provider == "f5" else "unknown"
+    tts_type = "ai_f5" if resolved_provider == "f5" else "ai_unknown"
     return {
         "success": True,
         "queued": True,
@@ -119,23 +114,12 @@ async def lifespan(app: FastAPI):
         gateway_public_base_url=settings.public_base_url,
         audio_store=audio_store,
     )
-    qwen_adapter = QwenAdapter(
-        base_url=settings.qwen_url,
-        api_key=settings.qwen_api_key,
-        timeout_sec=settings.request_timeout_sec,
-        retry_budget=settings.provider_retry_budget,
-        url_policy=settings.qwen_url_policy,
-        gateway_public_base_url=settings.public_base_url,
-        audio_store=audio_store,
-        max_proxy_audio_bytes=settings.qwen_proxy_max_audio_bytes,
-    )
 
     scheduler = Scheduler(
         store=store,
-        adapters={"f5": f5_adapter, "qwen": qwen_adapter},
+        adapters={"f5": f5_adapter},
         lane_limits={
             "f5": settings.f5_lane_concurrency,
-            "qwen": settings.qwen_lane_concurrency,
         },
         poll_ms=settings.scheduler_poll_ms,
         circuit_failure_threshold=settings.circuit_failure_threshold,
@@ -146,7 +130,7 @@ async def lifespan(app: FastAPI):
     app.state.audio_store = audio_store
     app.state.store = store
     app.state.scheduler = scheduler
-    app.state.adapters = {"f5": f5_adapter, "qwen": qwen_adapter}
+    app.state.adapters = {"f5": f5_adapter}
 
     try:
         yield
@@ -195,7 +179,7 @@ async def synthesize_channel(payload: SynthesizeChannelRequest):
             "audio_url": None,
             "voice": None,
             "selected_voice": None,
-            "tts_type": "ai_qwen" if provider == "qwen" else "ai_f5",
+            "tts_type": "ai_f5",
             "duration": None,
             "error": "Author is blocked",
             "provider": provider,
@@ -212,7 +196,7 @@ async def synthesize_channel(payload: SynthesizeChannelRequest):
             "audio_url": None,
             "voice": None,
             "selected_voice": None,
-            "tts_type": "ai_qwen" if provider == "qwen" else "ai_f5",
+            "tts_type": "ai_f5",
             "duration": None,
             "error": f"Text too long. Maximum {max_len} characters",
             "provider": provider,
@@ -224,7 +208,7 @@ async def synthesize_channel(payload: SynthesizeChannelRequest):
             "audio_url": None,
             "voice": None,
             "selected_voice": None,
-            "tts_type": "ai_qwen" if provider == "qwen" else "ai_f5",
+            "tts_type": "ai_f5",
             "duration": None,
             "error": "Text is empty after filtering",
             "provider": provider,

@@ -1,7 +1,7 @@
 [project]
 name = "tts-gateway"
 version = "0.1.0"
-description = "Scheduler-first TTS orchestrator for F5 and Qwen providers."
+description = "Scheduler-first TTS orchestrator for the F5 provider."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

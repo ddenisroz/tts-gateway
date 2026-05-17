@@ -110,7 +110,7 @@ class Scheduler:
                     audio_url=None,
                     selected_voice=job.voice,
                     voice=job.voice,
-                    tts_type="ai_qwen" if provider == "qwen" else "ai_f5",
+                    tts_type="ai_f5",
                     duration=None,
                     error=str(error),
                     provider=provider,  # type: ignore[arg-type]

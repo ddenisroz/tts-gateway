@@ -31,7 +31,7 @@ async def main() -> None:
                 "user_id": idx,
                 "provider": "f5",
                 "tts_settings": {"advanced_provider": "f5", "voice": "female_1", "tenant_weight": 1.0},
-                "voice_map": {"f5": "female_1", "qwen": "default"},
+                "voice_map": {"f5": "female_1"},
             }
             started = time.perf_counter()
             response = await client.post(args.url, json=payload)

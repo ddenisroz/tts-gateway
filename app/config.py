@@ -21,24 +21,19 @@ class Settings(BaseSettings):
     base_dir: str = Field(".", alias="TTS_GATEWAY_BASE_DIR")
 
     redis_url: str = Field("redis://localhost:6379/0", alias="TTS_GATEWAY_REDIS_URL")
-    result_timeout_sec: int = Field(30, alias="TTS_GATEWAY_RESULT_TIMEOUT_SEC")
+    result_timeout_sec: int = Field(180, alias="TTS_GATEWAY_RESULT_TIMEOUT_SEC")
     idempotency_ttl_sec: int = Field(60, alias="TTS_GATEWAY_IDEMPOTENCY_TTL_SEC")
     scheduler_poll_ms: int = Field(10, alias="TTS_GATEWAY_SCHEDULER_POLL_MS")
     wfq_aging_factor: float = Field(0.015, alias="TTS_GATEWAY_WFQ_AGING_FACTOR")
 
     f5_lane_concurrency: int = Field(2, alias="TTS_GATEWAY_F5_LANE_CONCURRENCY")
-    qwen_lane_concurrency: int = Field(1, alias="TTS_GATEWAY_QWEN_LANE_CONCURRENCY")
 
     f5_url: str = Field("http://localhost:8011", alias="TTS_GATEWAY_F5_URL")
     f5_api_key: str = Field("", alias="TTS_GATEWAY_F5_API_KEY")
-    qwen_url: str = Field("http://localhost:8012", alias="TTS_GATEWAY_QWEN_URL")
-    qwen_api_key: str = Field("", alias="TTS_GATEWAY_QWEN_API_KEY")
-    qwen_url_policy: str = Field("auto", alias="TTS_GATEWAY_QWEN_URL_POLICY")
-    qwen_proxy_max_audio_bytes: int = Field(25_000_000, alias="TTS_GATEWAY_QWEN_PROXY_MAX_AUDIO_BYTES")
 
     audio_dir: str = Field("data/audio", alias="TTS_GATEWAY_AUDIO_DIR")
 
-    request_timeout_sec: float = Field(20.0, alias="TTS_GATEWAY_REQUEST_TIMEOUT_SEC")
+    request_timeout_sec: float = Field(60.0, alias="TTS_GATEWAY_REQUEST_TIMEOUT_SEC")
     provider_retry_budget: int = Field(1, alias="TTS_GATEWAY_PROVIDER_RETRY_BUDGET")
     queue_candidate_window: int = Field(10, alias="TTS_GATEWAY_QUEUE_CANDIDATE_WINDOW")
     max_input_text_length: int = Field(2000, alias="TTS_GATEWAY_MAX_INPUT_TEXT_LENGTH")
