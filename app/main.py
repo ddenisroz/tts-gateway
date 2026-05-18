@@ -58,6 +58,9 @@ def _result_to_payload(result: NormalizedSynthesizeResponse) -> dict[str, object
         "duration": result.duration,
         "error": result.error,
         "provider": result.provider,
+        "meta": result.meta,
+        "speed_preset": result.speed_preset,
+        "speed_factor": result.speed_factor,
     }
 
 

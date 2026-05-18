@@ -83,6 +83,9 @@ class NormalizedSynthesizeResponse(BaseModel):
     duration: float | None = None
     error: str | None = None
     provider: Provider
+    meta: dict[str, Any] = Field(default_factory=dict)
+    speed_preset: str | None = None
+    speed_factor: float | None = None
 
 
 class HealthResponse(BaseModel):

@@ -116,6 +116,13 @@ class F5Adapter(ProviderAdapter):
                     duration=data.get("duration"),
                     error=None,
                     provider="f5",
+                    meta=data.get("meta") if isinstance(data.get("meta"), dict) else {},
+                    speed_preset=(data.get("meta") or {}).get("speed_preset")
+                    if isinstance(data.get("meta"), dict)
+                    else speed_preset,
+                    speed_factor=(data.get("meta") or {}).get("speed_factor")
+                    if isinstance(data.get("meta"), dict)
+                    else None,
                 )
             except Exception as error:
                 last_error = str(error)

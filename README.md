@@ -62,6 +62,17 @@ uv sync --python 3.12
 uv run uvicorn app.main:app --host 0.0.0.0 --port 8010
 ```
 
+## Уборка рабочей копии
+
+Для безопасной локальной уборки есть dry-run скрипт:
+
+```powershell
+.\scripts\cleanup_worktree.ps1
+.\scripts\cleanup_worktree.ps1 -Apply
+```
+
+Скрипт чистит только allowlist runtime-мусора: `__pycache__`, pytest/cache-директории, `tests/_tmp` и generated audio в `data/audio`. Он не удаляет `.env` и `.venv`.
+
 ## Базовая проверка
 
 ```bash
